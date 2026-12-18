@@ -19,5 +19,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "ReplyGhost"
+rootProject.name = "Ghostly"
 include(":app")

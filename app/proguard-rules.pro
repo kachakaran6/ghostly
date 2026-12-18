@@ -1,3 +1,3 @@
 # Keep overlay & notification service classes
--keep class com.samyukt.replyghost.service.** { *; }
--keep class com.samyukt.replyghost.data.** { *; }
+-keep class com.samyukt.ghostly.service.** { *; }
+-keep class com.samyukt.ghostly.data.** { *; }

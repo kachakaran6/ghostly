@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace = "com.samyukt.replyghost"
+    namespace = "com.samyukt.ghostly"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.samyukt.replyghost"
+        applicationId = "com.samyukt.ghostly"
         minSdk = 26
         targetSdk = 35
         versionCode = 1
