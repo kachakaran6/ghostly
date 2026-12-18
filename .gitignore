@@ -1,0 +1,24 @@
+# Gradle & Kotlin
+.gradle/
+.kotlin/
+build/
+app/build/
+
+# Local machine config
+local.properties
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Keystores & signing
+*.jks
+*.keystore
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db

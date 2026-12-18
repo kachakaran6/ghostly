@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ghost_obsidian">#0D0F14</color>
+    <color name="ghost_slate">#161A23</color>
+    <color name="ghost_violet">#8B5CF6</color>
+    <color name="ghost_lavender">#C4B5FD</color>
+    <color name="ghost_mint">#34D399</color>
+    <color name="ghost_coral">#FB7185</color>
+</resources>
