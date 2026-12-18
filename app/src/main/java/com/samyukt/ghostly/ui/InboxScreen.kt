@@ -1,4 +1,4 @@
-package com.samyukt.replyghost.ui
+package com.samyukt.ghostly.ui
 
 import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
@@ -53,12 +53,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.samyukt.replyghost.ai.SmartReplyEngine
-import com.samyukt.replyghost.data.ConversationSummary
-import com.samyukt.replyghost.data.GhostSettings
-import com.samyukt.replyghost.data.ReplyStore
-import com.samyukt.replyghost.data.SupportedApps
-import com.samyukt.replyghost.ui.theme.GhostColors
+import com.samyukt.ghostly.ai.SmartReplyEngine
+import com.samyukt.ghostly.data.ConversationSummary
+import com.samyukt.ghostly.data.GhostSettings
+import com.samyukt.ghostly.data.ReplyStore
+import com.samyukt.ghostly.data.SupportedApps
+import com.samyukt.ghostly.ui.theme.GhostColors
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -359,7 +359,7 @@ fun InboxScreen(
                 }
                 Spacer(modifier = Modifier.height(14.dp))
                 Text(
-                    text = "ReplyGhost Tone Pills",
+                    text = "Ghostly Tone Pills",
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = GhostColors.TextSecondary

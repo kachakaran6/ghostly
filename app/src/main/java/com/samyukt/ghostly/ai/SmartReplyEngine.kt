@@ -1,4 +1,4 @@
-package com.samyukt.replyghost.ai
+package com.samyukt.ghostly.ai
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext

@@ -1,4 +1,4 @@
-package com.samyukt.replyghost.ui
+package com.samyukt.ghostly.ui
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -30,8 +30,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.samyukt.replyghost.data.GhostSettings
-import com.samyukt.replyghost.ui.theme.GhostColors
+import com.samyukt.ghostly.data.GhostSettings
+import com.samyukt.ghostly.ui.theme.GhostColors
 
 @Composable
 fun SettingsScreen(
@@ -132,7 +132,7 @@ fun SettingsScreen(
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Text(
-                    text = "ReplyGhost Tone Pills",
+                    text = "Ghostly Tone Pills",
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = GhostColors.TextPrimary

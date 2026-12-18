@@ -1,4 +1,4 @@
-package com.samyukt.replyghost.data
+package com.samyukt.ghostly.data
 
 import android.content.ContentValues
 import android.content.Context
@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 private class GhostDbHelper(context: Context) :
-    SQLiteOpenHelper(context, "replyghost.db", null, 1) {
+    SQLiteOpenHelper(context, "ghostly.db", null, 1) {
 
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL(

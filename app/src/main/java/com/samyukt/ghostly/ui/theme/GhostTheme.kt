@@ -1,4 +1,4 @@
-package com.samyukt.replyghost.ui.theme
+package com.samyukt.ghostly.ui.theme
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
@@ -21,7 +21,7 @@ object GhostColors {
     val TextPrimary = Color(0xFFF3F4F6)
     val TextSecondary = Color(0xFF9CA3AF)
 
-    // ReplyGhost 4 tone pill accents
+    // Ghostly 4 tone pill accents
     val ToneShort = Color(0xFF38BDF8)
     val ToneFunny = Color(0xFFFBBF24)
     val ToneProfessional = Color(0xFF8B5CF6)
@@ -74,7 +74,7 @@ private val GhostTypography = Typography(
 )
 
 @Composable
-fun ReplyGhostTheme(content: @Composable () -> Unit) {
+fun GhostlyTheme(content: @Composable () -> Unit) {
     MaterialTheme(
         colorScheme = MidnightGhostScheme,
         typography = GhostTypography,

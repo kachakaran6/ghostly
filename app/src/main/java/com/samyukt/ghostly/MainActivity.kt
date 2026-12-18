@@ -1,4 +1,4 @@
-package com.samyukt.replyghost
+package com.samyukt.ghostly
 
 import android.content.Intent
 import android.net.Uri
@@ -12,15 +12,15 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import com.samyukt.replyghost.data.GhostPreferences
-import com.samyukt.replyghost.data.GhostRepository
-import com.samyukt.replyghost.data.MessageEntity
-import com.samyukt.replyghost.data.SupportedApps
-import com.samyukt.replyghost.service.FloatingBubbleService
-import com.samyukt.replyghost.service.GhostNotificationService
-import com.samyukt.replyghost.ui.GhostApp
-import com.samyukt.replyghost.ui.OnboardingScreen
-import com.samyukt.replyghost.ui.theme.ReplyGhostTheme
+import com.samyukt.ghostly.data.GhostPreferences
+import com.samyukt.ghostly.data.GhostRepository
+import com.samyukt.ghostly.data.MessageEntity
+import com.samyukt.ghostly.data.SupportedApps
+import com.samyukt.ghostly.service.FloatingBubbleService
+import com.samyukt.ghostly.service.GhostNotificationService
+import com.samyukt.ghostly.ui.GhostApp
+import com.samyukt.ghostly.ui.OnboardingScreen
+import com.samyukt.ghostly.ui.theme.GhostlyTheme
 
 class MainActivity : ComponentActivity() {
 
@@ -38,7 +38,7 @@ class MainActivity : ComponentActivity() {
         refreshPermissions()
 
         setContent {
-            ReplyGhostTheme {
+            GhostlyTheme {
                 val settings by prefs.settings.collectAsState()
                 val conversations by repo.conversations.collectAsState()
                 val notificationGranted by notificationGrantedState

@@ -1,4 +1,4 @@
-package com.samyukt.replyghost.ui
+package com.samyukt.ghostly.ui
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
@@ -37,8 +37,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.samyukt.replyghost.R
-import com.samyukt.replyghost.ui.theme.GhostColors
+import com.samyukt.ghostly.R
+import com.samyukt.ghostly.ui.theme.GhostColors
 
 @Composable
 fun OnboardingScreen(
@@ -70,7 +70,7 @@ fun OnboardingScreen(
         ) {
             Image(
                 painter = painterResource(id = R.drawable.ic_ghost),
-                contentDescription = "ReplyGhost",
+                contentDescription = "Ghostly",
                 modifier = Modifier.size(48.dp)
             )
         }
@@ -78,7 +78,7 @@ fun OnboardingScreen(
         Spacer(modifier = Modifier.height(18.dp))
 
         Text(
-            text = "ReplyGhost",
+            text = "Ghostly",
             fontSize = 30.sp,
             fontWeight = FontWeight.Bold,
             color = GhostColors.TextPrimary

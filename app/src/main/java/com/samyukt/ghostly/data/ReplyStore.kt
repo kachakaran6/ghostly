@@ -1,4 +1,4 @@
-package com.samyukt.replyghost.data
+package com.samyukt.ghostly.data
 
 import android.app.ActivityOptions
 import android.app.PendingIntent
@@ -137,7 +137,7 @@ object ReplyStore {
 
     private fun copyToClipboard(context: Context, text: String) {
         val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-        cm.setPrimaryClip(ClipData.newPlainText("ReplyGhost", text))
+        cm.setPrimaryClip(ClipData.newPlainText("Ghostly", text))
     }
 
     private fun sendPendingIntent(

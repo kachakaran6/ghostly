@@ -1,4 +1,4 @@
-package com.samyukt.replyghost.ui
+package com.samyukt.ghostly.ui
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
@@ -19,9 +19,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import com.samyukt.replyghost.data.ConversationSummary
-import com.samyukt.replyghost.data.GhostSettings
-import com.samyukt.replyghost.ui.theme.GhostColors
+import com.samyukt.ghostly.data.ConversationSummary
+import com.samyukt.ghostly.data.GhostSettings
+import com.samyukt.ghostly.ui.theme.GhostColors
 
 private data class NavTab(val label: String, val icon: ImageVector)
 

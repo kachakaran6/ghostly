@@ -1,4 +1,4 @@
-package com.samyukt.replyghost.data
+package com.samyukt.ghostly.data
 
 import android.content.Context
 import android.content.SharedPreferences
@@ -68,7 +68,7 @@ data class GhostSettings(
 
 class GhostPreferences(context: Context) {
     private val prefs: SharedPreferences =
-        context.applicationContext.getSharedPreferences("replyghost_prefs", Context.MODE_PRIVATE)
+        context.applicationContext.getSharedPreferences("ghostly_prefs", Context.MODE_PRIVATE)
 
     private val _settings = MutableStateFlow(load())
     val settings: StateFlow<GhostSettings> = _settings.asStateFlow()

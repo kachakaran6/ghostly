@@ -1,4 +1,4 @@
-package com.samyukt.replyghost.ui
+package com.samyukt.ghostly.ui
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -33,10 +33,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.samyukt.replyghost.data.GhostSettings
-import com.samyukt.replyghost.data.SupportedApp
-import com.samyukt.replyghost.data.SupportedApps
-import com.samyukt.replyghost.ui.theme.GhostColors
+import com.samyukt.ghostly.data.GhostSettings
+import com.samyukt.ghostly.data.SupportedApp
+import com.samyukt.ghostly.data.SupportedApps
+import com.samyukt.ghostly.ui.theme.GhostColors
 
 @Composable
 fun AppsToggleScreen(

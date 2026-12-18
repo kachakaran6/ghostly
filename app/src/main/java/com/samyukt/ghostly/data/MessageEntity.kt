@@ -1,4 +1,4 @@
-package com.samyukt.replyghost.data
+package com.samyukt.ghostly.data
 
 data class MessageEntity(
     val id: Long = 0,

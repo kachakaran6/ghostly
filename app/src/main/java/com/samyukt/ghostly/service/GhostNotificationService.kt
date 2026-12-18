@@ -1,4 +1,4 @@
-package com.samyukt.replyghost.service
+package com.samyukt.ghostly.service
 
 import android.app.Notification
 import android.content.ComponentName
@@ -7,12 +7,12 @@ import android.os.Build
 import android.provider.Settings
 import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
-import com.samyukt.replyghost.data.DirectReplyHandle
-import com.samyukt.replyghost.data.GhostPreferences
-import com.samyukt.replyghost.data.GhostRepository
-import com.samyukt.replyghost.data.MessageEntity
-import com.samyukt.replyghost.data.NotificationActionHandle
-import com.samyukt.replyghost.data.ReplyStore
+import com.samyukt.ghostly.data.DirectReplyHandle
+import com.samyukt.ghostly.data.GhostPreferences
+import com.samyukt.ghostly.data.GhostRepository
+import com.samyukt.ghostly.data.MessageEntity
+import com.samyukt.ghostly.data.NotificationActionHandle
+import com.samyukt.ghostly.data.ReplyStore
 
 class GhostNotificationService : NotificationListenerService() {
 

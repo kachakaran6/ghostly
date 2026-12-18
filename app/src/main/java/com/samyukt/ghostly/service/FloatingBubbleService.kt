@@ -1,4 +1,4 @@
-package com.samyukt.replyghost.service
+package com.samyukt.ghostly.service
 
 import android.animation.ValueAnimator
 import android.annotation.SuppressLint
@@ -42,15 +42,15 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
-import com.samyukt.replyghost.MainActivity
-import com.samyukt.replyghost.R
-import com.samyukt.replyghost.ai.SmartReplyEngine
-import com.samyukt.replyghost.data.ConversationSummary
-import com.samyukt.replyghost.data.GhostPreferences
-import com.samyukt.replyghost.data.GhostRepository
-import com.samyukt.replyghost.data.GhostSettings
-import com.samyukt.replyghost.data.ReplyStore
-import com.samyukt.replyghost.data.SupportedApps
+import com.samyukt.ghostly.MainActivity
+import com.samyukt.ghostly.R
+import com.samyukt.ghostly.ai.SmartReplyEngine
+import com.samyukt.ghostly.data.ConversationSummary
+import com.samyukt.ghostly.data.GhostPreferences
+import com.samyukt.ghostly.data.GhostRepository
+import com.samyukt.ghostly.data.GhostSettings
+import com.samyukt.ghostly.data.ReplyStore
+import com.samyukt.ghostly.data.SupportedApps
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -306,7 +306,7 @@ class FloatingBubbleService : Service() {
         val items = buildRadialItems()
         if (items.isEmpty()) {
             isLongPressTriggered = false
-            Toast.makeText(this, "No installed apps enabled in ReplyGhost", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "No installed apps enabled in Ghostly", Toast.LENGTH_SHORT).show()
             return
         }
         val overlay = RadialArcOverlay(
@@ -603,7 +603,7 @@ class FloatingBubbleService : Service() {
 
     private fun populateTonePills(
         row: LinearLayout,
-        suggestions: com.samyukt.replyghost.ai.ReplySuggestions,
+        suggestions: com.samyukt.ghostly.ai.ReplySuggestions,
         input: EditText
     ) {
         row.removeAllViews()
@@ -716,9 +716,9 @@ class FloatingBubbleService : Service() {
     ).toInt()
 
     companion object {
-        private const val CHANNEL_ID = "replyghost_bubble_channel"
+        private const val CHANNEL_ID = "ghostly_bubble_channel"
         private const val NOTIFICATION_ID = 4041
-        private const val ACTION_STOP = "com.samyukt.replyghost.STOP_BUBBLE"
+        private const val ACTION_STOP = "com.samyukt.ghostly.STOP_BUBBLE"
 
         fun start(context: Context) {
             val intent = Intent(context, FloatingBubbleService::class.java)
