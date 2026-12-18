@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">ReplyGhost</string>
-    <string name="notification_listener_label">ReplyGhost Message Reader</string>
+    <string name="app_name">Ghostly</string>
+    <string name="notification_listener_label">Ghostly Message Reader</string>
     <string name="fgs_channel_name">Floating Bubble Service</string>
-    <string name="fgs_channel_desc">Keeps your 24/7 ReplyGhost floating circle active over other apps.</string>
-    <string name="fgs_title">ReplyGhost is live</string>
+    <string name="fgs_channel_desc">Keeps your 24/7 Ghostly floating circle active over other apps.</string>
+    <string name="fgs_title">Ghostly is live</string>
     <string name="fgs_text">Hold &amp; swipe the floating circle to peek &amp; reply</string>
 </resources>
