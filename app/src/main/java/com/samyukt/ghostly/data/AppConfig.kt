@@ -3,6 +3,10 @@ package com.samyukt.ghostly.data
 import android.content.Context
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.drawable.BitmapDrawable
+import android.graphics.drawable.Drawable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -53,6 +57,41 @@ object SupportedApps {
 
     fun notInstalledApps(context: Context): List<SupportedApp> =
         ALL.filterNot { isInstalled(context, it.packageName) }
+
+    private val iconCache = mutableMapOf<String, Bitmap>()
+
+    /**
+     * Loads the real installed launcher icon for [packageName] as a [Bitmap],
+     * scaled to [sizePx] x [sizePx]. Returns null if the app is not installed.
+     */
+    fun loadAppIconBitmap(context: Context, packageName: String, sizePx: Int = 128): Bitmap? {
+        val cacheKey = "$packageName@$sizePx"
+        iconCache[cacheKey]?.let { if (!it.isRecycled) return it }
+        return try {
+            val drawable = context.packageManager.getApplicationIcon(packageName)
+            val bitmap = drawableToBitmap(drawable, sizePx)
+            iconCache[cacheKey] = bitmap
+            bitmap
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    private fun drawableToBitmap(drawable: Drawable, sizePx: Int): Bitmap {
+        if (drawable is BitmapDrawable && drawable.bitmap != null) {
+            val src = drawable.bitmap
+            return if (src.width == sizePx && src.height == sizePx) {
+                src
+            } else {
+                Bitmap.createScaledBitmap(src, sizePx, sizePx, true)
+            }
+        }
+        val bitmap = Bitmap.createBitmap(sizePx, sizePx, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bitmap)
+        drawable.setBounds(0, 0, sizePx, sizePx)
+        drawable.draw(canvas)
+        return bitmap
+    }
 }
 
 data class GhostSettings(
