@@ -16,7 +16,20 @@ import com.samyukt.ghostly.data.ReplyStore
 
 class GhostNotificationService : NotificationListenerService() {
 
+    override fun onListenerConnected() {
+        super.onListenerConnected()
+        // Immediately capture active notifications and their RemoteInput reply handles
+        val active = runCatching { activeNotifications }.getOrNull() ?: return
+        for (sbn in active) {
+            processNotification(sbn)
+        }
+    }
+
     override fun onNotificationPosted(sbn: StatusBarNotification?) {
+        processNotification(sbn)
+    }
+
+    private fun processNotification(sbn: StatusBarNotification?) {
         sbn ?: return
         val pkg = sbn.packageName ?: return
         if (pkg == packageName) return
