@@ -9,10 +9,13 @@ import android.app.PendingIntent
 import android.app.Service
 import android.content.Context
 import android.content.Intent
+import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
+import android.graphics.Path
 import android.graphics.PixelFormat
+import android.graphics.Rect
 import android.graphics.RectF
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
@@ -336,14 +339,16 @@ class FloatingBubbleService : Service() {
             currentSettings.enabledPackages.contains(it.packageName) &&
                 SupportedApps.isInstalled(this, it.packageName)
         }
-        val sorted = enabledAndInstalled.sortedByDescending { currentUnseenByPkg[it.packageName] ?: 0 }.take(6)
+        val sorted = enabledAndInstalled.sortedByDescending { currentUnseenByPkg[it.packageName] ?: 0 }.take(8)
+        val iconPx = dp(60)
         return sorted.map { app ->
             RadialItem(
                 packageName = app.packageName,
                 label = app.shortName,
                 monogram = app.monogram,
                 color = app.brandColorHex.toInt(),
-                unseenCount = currentUnseenByPkg[app.packageName] ?: 0
+                unseenCount = currentUnseenByPkg[app.packageName] ?: 0,
+                iconBitmap = SupportedApps.loadAppIconBitmap(this, app.packageName, iconPx)
             )
         }
     }
@@ -834,7 +839,8 @@ private data class RadialItem(
     val label: String,
     val monogram: String,
     val color: Int,
-    val unseenCount: Int
+    val unseenCount: Int,
+    val iconBitmap: Bitmap? = null
 )
 
 /**
@@ -857,14 +863,25 @@ private class RadialArcOverlay(
     private var revealProgress = 0f
 
     private val dimPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.argb(120, 13, 15, 20)
+        color = Color.argb(145, 13, 15, 20)
     }
     private val circlePaint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val trackPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        strokeWidth = dp(1.5f).toFloat()
+        color = Color.argb(90, 196, 181, 253)
+    }
+    private val subtleBorderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        strokeWidth = dp(1.5f).toFloat()
+        color = Color.argb(120, 255, 255, 255)
+    }
     private val ringPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeWidth = dp(2.5f).toFloat()
         color = Color.WHITE
     }
+    private val bitmapPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
     private val badgePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = Color.parseColor("#FB7185")
     }
@@ -887,6 +904,8 @@ private class RadialArcOverlay(
         strokeWidth = dp(1).toFloat()
         color = Color.parseColor("#8B5CF6")
     }
+    private val clipPath = Path()
+    private val dstRect = Rect()
 
     init {
         ValueAnimator.ofFloat(0f, 1f).apply {
@@ -912,22 +931,38 @@ private class RadialArcOverlay(
         invalidate()
     }
 
+    private fun circleRadiusPx(): Float = when {
+        items.size <= 3 -> dp(92).toFloat()
+        items.size <= 5 -> dp(104).toFloat()
+        else -> dp(116).toFloat()
+    }
+
+    private fun circleCenter(): Pair<Float, Float> {
+        val screenW = (if (width > 0) width else resources.displayMetrics.widthPixels).toFloat()
+        val screenH = (if (height > 0) height else resources.displayMetrics.heightPixels).toFloat()
+        val margin = circleRadiusPx() + dp(46).toFloat()
+        val cx = anchorX.coerceIn(margin, (screenW - margin).coerceAtLeast(margin))
+        val cy = anchorY.coerceIn(margin + dp(16), (screenH - margin).coerceAtLeast(margin + dp(16)))
+        return cx to cy
+    }
+
     private fun computeItemCenter(index: Int): Pair<Float, Float> {
-        val screenW = width.toFloat().coerceAtLeast(1080f)
-        val openLeft = anchorX > screenW / 2f
-        val radius = dp(104).toFloat() * revealProgress
+        val (cx, cy) = circleCenter()
+        val radius = circleRadiusPx() * revealProgress
         val count = items.size
-        val startDeg = if (openLeft) 125.0 else -55.0
-        val sweep = if (count <= 1) 0.0 else if (openLeft) 110.0 else 110.0
-        val step = if (count <= 1) 0.0 else sweep / (count - 1)
+        if (count == 1) {
+            return cx to (cy - radius)
+        }
+        val startDeg = -90.0
+        val step = 360.0 / count
         val angleRad = Math.toRadians(startDeg + index * step)
-        return (anchorX + radius * cos(angleRad).toFloat()) to
-            (anchorY + radius * sin(angleRad).toFloat())
+        return (cx + radius * cos(angleRad).toFloat()) to
+            (cy + radius * sin(angleRad).toFloat())
     }
 
     private fun findClosestItem(fx: Float, fy: Float): String? {
         var bestPkg: String? = null
-        var bestDist = dp(44).toFloat()
+        var bestDist = dp(42).toFloat()
         items.forEachIndexed { idx, item ->
             val (ix, iy) = computeItemCenter(idx)
             val d = hypot(fx - ix, fy - iy)
@@ -942,27 +977,58 @@ private class RadialArcOverlay(
     override fun onDraw(canvas: Canvas) {
         canvas.drawRect(0f, 0f, width.toFloat(), height.toFloat(), dimPaint)
 
-        // Anchor hint ring
-        circlePaint.color = Color.argb(90, 139, 92, 246)
-        canvas.drawCircle(anchorX, anchorY, dp(28).toFloat(), circlePaint)
+        val (cx, cy) = circleCenter()
+        val trackRadius = circleRadiusPx() * revealProgress
+
+        // Subtle circle track so the ring alignment is unmistakable
+        if (items.size > 1 && revealProgress > 0.05f) {
+            canvas.drawCircle(cx, cy, trackRadius, trackPaint)
+        }
+
+        // Center anchor hint ring
+        circlePaint.color = Color.argb(95, 139, 92, 246)
+        canvas.drawCircle(cx, cy, dp(22).toFloat(), circlePaint)
+        canvas.drawCircle(cx, cy, dp(22).toFloat(), subtleBorderPaint)
 
         items.forEachIndexed { idx, item ->
             val (ix, iy) = computeItemCenter(idx)
             val isSelected = item.packageName == selectedPackage
-            val baseR = if (isSelected) dp(30).toFloat() else dp(23).toFloat()
+            val baseR = if (isSelected) dp(30).toFloat() else dp(24).toFloat()
 
-            circlePaint.color = item.color
+            // Dark backing disc
+            circlePaint.color = Color.parseColor("#161A23")
             canvas.drawCircle(ix, iy, baseR, circlePaint)
-            if (isSelected) {
-                canvas.drawCircle(ix, iy, baseR + dp(3), ringPaint)
+
+            val bmp = item.iconBitmap
+            if (bmp != null && !bmp.isRecycled) {
+                clipPath.reset()
+                clipPath.addCircle(ix, iy, baseR, Path.Direction.CW)
+                canvas.save()
+                canvas.clipPath(clipPath)
+                dstRect.set(
+                    (ix - baseR).toInt(),
+                    (iy - baseR).toInt(),
+                    (ix + baseR).toInt(),
+                    (iy + baseR).toInt()
+                )
+                canvas.drawBitmap(bmp, null, dstRect, bitmapPaint)
+                canvas.restore()
+            } else {
+                circlePaint.color = item.color
+                canvas.drawCircle(ix, iy, baseR, circlePaint)
+                monoPaint.color = if (item.color == 0xFFFFFC00.toInt()) Color.BLACK else Color.WHITE
+                canvas.drawText(item.monogram, ix, iy + dp(6).toFloat(), monoPaint)
             }
 
-            monoPaint.color = if (item.color == 0xFFFFFC00.toInt()) Color.BLACK else Color.WHITE
-            canvas.drawText(item.monogram, ix, iy + dp(6).toFloat(), monoPaint)
+            if (isSelected) {
+                canvas.drawCircle(ix, iy, baseR + dp(2.5f), ringPaint)
+            } else {
+                canvas.drawCircle(ix, iy, baseR, subtleBorderPaint)
+            }
 
             if (item.unseenCount > 0) {
-                val bx = ix + baseR * 0.7f
-                val by = iy - baseR * 0.7f
+                val bx = ix + baseR * 0.72f
+                val by = iy - baseR * 0.72f
                 canvas.drawCircle(bx, by, dp(9).toFloat(), badgePaint)
                 labelPaint.textSize = dp(9).toFloat()
                 canvas.drawText(item.unseenCount.coerceAtMost(99).toString(), bx, by + dp(3).toFloat(), labelPaint)
