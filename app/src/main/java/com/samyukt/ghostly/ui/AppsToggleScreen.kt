@@ -1,6 +1,7 @@
 package com.samyukt.ghostly.ui
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -29,6 +30,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -159,19 +162,34 @@ private fun AppToggleRow(
             modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Box(
-                modifier = Modifier
-                    .size(42.dp)
-                    .clip(CircleShape)
-                    .background(Color(app.brandColorHex)),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = app.monogram,
-                    color = if (app.brandColorHex == 0xFFFFFC00) Color.Black else Color.White,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 16.sp
+            val context = LocalContext.current
+            val iconBitmap = remember(app.packageName, installed) {
+                if (installed) SupportedApps.loadAppIconBitmap(context, app.packageName, 128) else null
+            }
+            if (iconBitmap != null) {
+                Image(
+                    bitmap = iconBitmap.asImageBitmap(),
+                    contentDescription = app.displayName,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier
+                        .size(42.dp)
+                        .clip(CircleShape)
                 )
+            } else {
+                Box(
+                    modifier = Modifier
+                        .size(42.dp)
+                        .clip(CircleShape)
+                        .background(Color(app.brandColorHex)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = app.monogram,
+                        color = if (app.brandColorHex == 0xFFFFFC00) Color.Black else Color.White,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 16.sp
+                    )
+                }
             }
             Spacer(modifier = Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
